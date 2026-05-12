@@ -1,0 +1,154 @@
+<!-- ===================================================
+FILE: templates/evaluation.html
+PURPOSE: Model evaluation dashboard with metrics and charts
+=================================================== -->
+{% extends "base.html" %}
+{% block title %}Model Evaluation - MediPredict AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-graph-up"></i> Model Evaluation Dashboard</h1>
+    <p>Performance metrics of our Decision Tree Classifier</p>
+</div>
+
+<!-- ===== METRICS CARDS ===== -->
+<div class="row g-4 mb-5">
+    <div class="col-6 col-md-3">
+        <div class="glass-card metric-card">
+            <div class="metric-value blue">{{ metrics.get('accuracy', 'N/A') }}%</div>
+            <div class="metric-label">Accuracy</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="glass-card metric-card">
+            <div class="metric-value cyan">{{ metrics.get('precision', 'N/A') }}%</div>
+            <div class="metric-label">Precision</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="glass-card metric-card">
+            <div class="metric-value green">{{ metrics.get('recall', 'N/A') }}%</div>
+            <div class="metric-label">Recall</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="glass-card metric-card">
+            <div class="metric-value amber">{{ metrics.get('f1_score', 'N/A') }}%</div>
+            <div class="metric-label">F1-Score</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== METRIC EXPLANATIONS ===== -->
+<div class="glass-card mb-5">
+    <h5 style="font-weight: 700; margin-bottom: 1rem;">
+        <i class="bi bi-info-circle"></i> Understanding the Metrics
+    </h5>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                <strong style="color: var(--primary-light);">Accuracy:</strong>
+                Percentage of correct predictions out of all predictions made. Higher is better.
+            </p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                <strong style="color: var(--secondary);">Precision:</strong>
+                Of all diseases predicted, how many were actually correct. Measures prediction quality.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                <strong style="color: var(--accent);">Recall:</strong>
+                Of all actual disease cases, how many did the model correctly identify. Measures completeness.
+            </p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                <strong style="color: var(--accent-warm);">F1-Score:</strong>
+                Harmonic mean of Precision and Recall. Provides a balanced measure of model performance.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CHARTS ===== -->
+<div class="row g-4">
+    <!-- Confusion Matrix -->
+    <div class="col-lg-6">
+        <div class="glass-card chart-card">
+            <h5><i class="bi bi-grid-3x3"></i> Confusion Matrix</h5>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+                Shows how many predictions were correct vs. incorrect for each disease
+            </p>
+            <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix Heatmap"
+                id="confusionMatrixImg"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i class="bi bi-image" style="font-size: 2rem;"></i>
+                <p>Chart not generated yet. Run <code>python train_model.py</code> first.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Importance -->
+    <div class="col-lg-6">
+        <div class="glass-card chart-card">
+            <h5><i class="bi bi-bar-chart"></i> Feature Importance</h5>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
+                Shows which symptoms have the highest impact on disease prediction
+            </p>
+            <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Feature Importance Graph"
+                id="featureImportanceImg"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+                <i class="bi bi-image" style="font-size: 2rem;"></i>
+                <p>Chart not generated yet. Run <code>python train_model.py</code> first.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== WHY DECISION TREE ===== -->
+<div class="glass-card mt-5">
+    <h5 style="font-weight: 700; margin-bottom: 1rem;">
+        <i class="bi bi-tree"></i> Why Decision Tree Classifier?
+    </h5>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <ul style="list-style: none; padding: 0;">
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>Easy to understand</strong> — Works like a flowchart of yes/no questions
+                </li>
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>No feature scaling</strong> — Works directly with raw symptom data (0s and 1s)
+                </li>
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>Interpretable</strong> — Can visualize and explain the decision path
+                </li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul style="list-style: none; padding: 0;">
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>Fast training</strong> — Trains quickly even on small datasets
+                </li>
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>Feature importance</strong> — Shows which symptoms matter most
+                </li>
+                <li
+                    style="padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); font-size: 0.9rem;">
+                    <span style="position: absolute; left: 0; color: var(--accent);">✓</span>
+                    <strong>Interview-friendly</strong> — Easy to explain in technical interviews
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

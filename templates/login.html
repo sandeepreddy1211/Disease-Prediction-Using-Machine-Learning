@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Login - MediPredict AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-box-arrow-in-right"></i> Login</h1>
+    <p>Access your profile and prediction history</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="glass-card" style="padding: 2.5rem;">
+            {% if error %}
+            <div class="alert-custom mb-3"><i class="bi bi-exclamation-triangle"></i> {{ error }}</div>
+            {% endif %}
+            {% if success %}
+            <div
+                style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:var(--accent);border-radius:var(--radius-sm);padding:.8rem 1.2rem;font-size:.9rem;margin-bottom:1rem;">
+                <i class="bi bi-check-circle"></i> {{ success }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/login" id="loginForm">
+                <div class="mb-3">
+                    <label style="color:var(--text-secondary);font-size:.88rem;margin-bottom:.3rem;display:block;">Email
+                        Address</label>
+                    <input type="email" name="email" class="chat-input" style="width:100%" placeholder="you@example.com"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label
+                        style="color:var(--text-secondary);font-size:.88rem;margin-bottom:.3rem;display:block;">Password</label>
+                    <input type="password" name="password" class="chat-input" style="width:100%"
+                        placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary-custom" style="width:100%;justify-content:center;">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </button>
+            </form>
+
+            <p style="text-align:center;margin-top:1.2rem;color:var(--text-muted);font-size:.88rem;">
+                Don't have an account? <a href="/register"
+                    style="color:var(--primary-light);text-decoration:none;font-weight:600;">Register here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

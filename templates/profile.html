@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}My Profile - MediPredict AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-person-circle"></i> My Profile</h1>
+    <p>Welcome back, {{ user.name }}!</p>
+</div>
+
+<!-- Profile Info Card -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="glass-card text-center" style="padding:2rem;">
+            <div
+                style="width:80px;height:80px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:2rem;color:#fff;">
+                {{ user.name[0] | upper }}
+            </div>
+            <h5 style="font-weight:700;margin-bottom:.2rem;">{{ user.name }}</h5>
+            <p style="color:var(--text-muted);font-size:.88rem;">{{ user.email }}</p>
+            <p style="color:var(--text-muted);font-size:.78rem;margin-top:.5rem;">
+                <i class="bi bi-calendar3"></i> Joined: {{ user.created_at[:10] }}
+            </p>
+            <a href="/logout" class="btn-secondary-custom" style="margin-top:1rem;font-size:.85rem;">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="glass-card" style="padding:2rem;">
+            <div class="row g-3 text-center">
+                <div class="col-4">
+                    <div class="stat-number" style="font-size:2rem;">{{ reports|length }}</div>
+                    <div class="stat-label">Total Reports</div>
+                </div>
+                <div class="col-4">
+                    <div class="stat-number" style="font-size:2rem;">
+                        {% if reports %}{{ reports|map(attribute='disease')|list|unique|list|length }}{% else %}0{%
+                        endif %}
+                    </div>
+                    <div class="stat-label">Diseases Found</div>
+                </div>
+                <div class="col-4">
+                    <div class="stat-number" style="font-size:2rem;">
+                        {% if reports %}{{ "%.0f"|format(reports|map(attribute='confidence')|list|max) }}%{% else %}—{%
+                        endif %}
+                    </div>
+                    <div class="stat-label">Highest Confidence</div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="/predict" class="btn-primary-custom">
+                    <i class="bi bi-clipboard2-pulse"></i> New Prediction
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report History -->
+<div class="glass-card">
+    <h5 style="font-weight:700;margin-bottom:1.2rem;">
+        <i class="bi bi-clock-history"></i> Prediction History
+    </h5>
+
+    {% if reports %}
+    <div class="table-responsive">
+        <table style="width:100%;border-collapse:separate;border-spacing:0 .5rem;">
+            <thead>
+                <tr style="color:var(--text-muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.5px;">
+                    <th style="padding:.5rem 1rem;">#</th>
+                    <th style="padding:.5rem 1rem;">Disease</th>
+                    <th style="padding:.5rem 1rem;">Confidence</th>
+                    <th style="padding:.5rem 1rem;">Symptoms</th>
+                    <th style="padding:.5rem 1rem;">Date</th>
+                    <th style="padding:.5rem 1rem;">Report</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in reports %}
+                <tr style="background:var(--bg-card);border-radius:var(--radius-sm);">
+                    <td
+                        style="padding:.7rem 1rem;border-radius:var(--radius-sm) 0 0 var(--radius-sm);color:var(--text-muted);font-size:.85rem;">
+                        {{ loop.index }}</td>
+                    <td style="padding:.7rem 1rem;font-weight:600;color:var(--danger);font-size:.9rem;">{{
+                        report.disease | replace('_',' ') }}</td>
+                    <td style="padding:.7rem 1rem;">
+                        <span style="color:var(--accent);font-weight:600;font-size:.9rem;">{{
+                            "%.1f"|format(report.confidence) }}%</span>
+                    </td>
+                    <td style="padding:.7rem 1rem;">
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for s in report.symptoms[:3] %}
+                            <span class="tech-badge" style="font-size:.72rem;">{{ s|replace('_',' ') }}</span>
+                            {% endfor %}
+                            {% if report.symptoms|length > 3 %}
+                            <span class="tech-badge" style="font-size:.72rem;">+{{ report.symptoms|length - 3 }}</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td style="padding:.7rem 1rem;color:var(--text-muted);font-size:.82rem;">{{ report.created_at[:10]
+                        }}</td>
+                    <td style="padding:.7rem 1rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+                        {% if report.pdf_filename %}
+                        <a href="/download-report/{{ report.pdf_filename }}" class="btn-accent"
+                            style="font-size:.78rem;padding:.35rem .8rem;">
+                            <i class="bi bi-download"></i> PDF
+                        </a>
+                        {% else %}
+                        <span style="color:var(--text-muted);font-size:.8rem;">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center" style="padding:2rem;color:var(--text-muted);">
+        <i class="bi bi-inbox" style="font-size:2.5rem;display:block;margin-bottom:.8rem;"></i>
+        <p>No predictions yet. Start by making your first prediction!</p>
+        <a href="/predict" class="btn-primary-custom" style="margin-top:.5rem;">
+            <i class="bi bi-clipboard2-pulse"></i> Make Prediction
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

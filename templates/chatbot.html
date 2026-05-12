@@ -1,0 +1,136 @@
+<!-- ===================================================
+FILE: templates/chatbot.html
+PURPOSE: Health chatbot page with interactive chat UI
+=================================================== -->
+{% extends "base.html" %}
+{% block title %}Health Chatbot - MediPredict AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-chat-dots"></i> Health Chatbot</h1>
+    <p>Ask me about diseases, precautions, or healthy lifestyle tips</p>
+</div>
+
+<div class="chat-container">
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <!-- Welcome message from bot -->
+        <div class="chat-bubble bot">
+            Hello! 👋 I'm your Health Assistant. I can help you with:<br><br>
+            • <strong>Disease information</strong> — Ask about any disease<br>
+            • <strong>Precautions</strong> — Get prevention tips<br>
+            • <strong>Healthy habits</strong> — Lifestyle recommendations<br><br>
+            Try typing a question below! 😊
+        </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type your health question here..."
+            autocomplete="off">
+        <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">
+            <i class="bi bi-send"></i> Send
+        </button>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="quick-actions">
+        <button class="quick-btn" onclick="quickSend('What is diabetes?')">What is Diabetes?</button>
+        <button class="quick-btn" onclick="quickSend('Precautions for flu')">Flu Precautions</button>
+        <button class="quick-btn" onclick="quickSend('Healthy habits')">Healthy Habits</button>
+        <button class="quick-btn" onclick="quickSend('Tell me about malaria')">About Malaria</button>
+        <button class="quick-btn" onclick="quickSend('Help')">Help</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Get DOM elements
+    const chatWindow = document.getElementById('chatWindow');
+    const chatInput = document.getElementById('chatInput');
+
+    // Send message when Enter key is pressed
+    chatInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // Focus input on page load
+    chatInput.focus();
+
+    /**
+     * Send user message to the chatbot API
+     * and display the response.
+     */
+    function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        // Add user message bubble
+        addBubble(message, 'user');
+        chatInput.value = '';
+
+        // Show typing indicator
+        const typingId = showTyping();
+
+        // Send message to Flask API
+        fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: message })
+        })
+            .then(response => response.json())
+            .then(data => {
+                // Remove typing indicator
+                removeTyping(typingId);
+                // Add bot response bubble
+                addBubble(data.response, 'bot');
+            })
+            .catch(error => {
+                removeTyping(typingId);
+                addBubble('Sorry, something went wrong. Please try again.', 'bot');
+            });
+    }
+
+    /**
+     * Quick send a predefined message
+     */
+    function quickSend(message) {
+        chatInput.value = message;
+        sendMessage();
+    }
+
+    /**
+     * Add a chat bubble to the window
+     */
+    function addBubble(text, type) {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-bubble ${type}`;
+        bubble.textContent = text;
+        chatWindow.appendChild(bubble);
+        // Auto-scroll to bottom
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    /**
+     * Show typing indicator (three dots animation)
+     */
+    function showTyping() {
+        const typing = document.createElement('div');
+        typing.className = 'chat-bubble bot typing-indicator';
+        typing.id = 'typing-' + Date.now();
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        chatWindow.appendChild(typing);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+        return typing.id;
+    }
+
+    /**
+     * Remove typing indicator
+     */
+    function removeTyping(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+    }
+</script>
+{% endblock %}

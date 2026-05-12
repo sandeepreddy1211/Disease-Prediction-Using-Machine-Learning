@@ -1,0 +1,132 @@
+<!-- ===================================================
+FILE: templates/prediction.html
+PURPOSE: Disease prediction page with symptom checkboxes
+         and result display section
+=================================================== -->
+{% extends "base.html" %}
+{% block title %}Predict Disease - MediPredict AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-clipboard2-pulse"></i> Disease Prediction</h1>
+    <p>Select your symptoms below and let our AI model predict the potential disease</p>
+</div>
+
+<!-- ===== ERROR ALERT ===== -->
+{% if error %}
+<div class="alert-custom mb-4" id="errorAlert">
+    <i class="bi bi-exclamation-triangle"></i> {{ error }}
+</div>
+{% endif %}
+
+<!-- ===== SYMPTOM SELECTION FORM ===== -->
+<div class="glass-card mb-4">
+    <h5 style="font-weight: 700; margin-bottom: 0.5rem;">
+        <i class="bi bi-list-check"></i> Select Your Symptoms
+    </h5>
+    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem;">
+        Check all symptoms that you are currently experiencing
+    </p>
+
+    <form method="POST" action="/predict-result" id="predictionForm">
+        <div class="symptom-grid">
+            {% for symptom in symptoms %}
+            <label class="symptom-checkbox {% if selected and symptom.value in selected %}selected{% endif %}"
+                id="symptom_{{ symptom.value }}">
+                <input type="checkbox" name="symptoms" value="{{ symptom.value }}" {% if selected and symptom.value in
+                    selected %}checked{% endif %} onchange="this.parentElement.classList.toggle('selected')">
+                {{ symptom.label }}
+            </label>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+            <button type="submit" class="btn-primary-custom" id="predictBtn">
+                <i class="bi bi-search"></i> Predict Disease
+            </button>
+            <button type="reset" class="btn-secondary-custom" id="clearBtn"
+                onclick="document.querySelectorAll('.symptom-checkbox').forEach(el => el.classList.remove('selected'))">
+                <i class="bi bi-arrow-counterclockwise"></i> Clear All
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- ===== PREDICTION RESULTS ===== -->
+{% if result %}
+<div class="result-card" id="resultSection">
+    <!-- Disease Name -->
+    <div class="row">
+        <div class="col-lg-6">
+            <p
+                style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem;">
+                Predicted Disease
+            </p>
+            <div class="result-disease">{{ result.disease.replace('_', ' ') }}</div>
+
+            <!-- Confidence Bar -->
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 1rem; margin-bottom: 0.3rem;">
+                Confidence: <strong style="color: var(--accent);">{{ result.confidence }}%</strong>
+            </p>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ result.confidence }}%;" id="confidenceBar"></div>
+            </div>
+
+            <!-- Doctor Recommendation -->
+            <div class="mt-4">
+                <p
+                    style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">
+                    <i class="bi bi-person-badge"></i> Recommended Specialist
+                </p>
+                <div class="doctor-badge">
+                    🩺 {{ result.doctor.specialist }}
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem;">
+                    {{ result.doctor.description }}
+                </p>
+            </div>
+
+            <!-- Download Report Button -->
+            <div class="mt-4">
+                <a href="/download-report" class="btn-accent" id="downloadReport">
+                    <i class="bi bi-file-earmark-pdf"></i> Download PDF Report
+                </a>
+            </div>
+        </div>
+
+        <!-- Precautions -->
+        <div class="col-lg-6 mt-4 mt-lg-0">
+            <p
+                style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem;">
+                <i class="bi bi-shield-check"></i> Recommended Precautions
+            </p>
+            <ul class="precaution-list">
+                {% for prec in result.precautions %}
+                <li>{{ prec }}</li>
+                {% endfor %}
+            </ul>
+
+            <!-- Selected Symptoms -->
+            <p
+                style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 1.5rem; margin-bottom: 0.5rem;">
+                <i class="bi bi-list-check"></i> Your Symptoms
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                {% for s in result.symptoms %}
+                <span class="tech-badge">{{ s.replace('_', ' ') }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mt-4 pt-3" style="border-top: 1px solid var(--border-color);">
+        <p style="color: var(--text-muted); font-size: 0.78rem; font-style: italic;">
+            ⚠️ Disclaimer: This prediction is generated by an AI model for educational purposes only.
+            It is NOT a substitute for professional medical advice. Please consult a qualified healthcare
+            professional for proper diagnosis and treatment.
+        </p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

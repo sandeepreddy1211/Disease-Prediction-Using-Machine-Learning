@@ -1,0 +1,153 @@
+<!-- ===================================================
+FILE: templates/index.html
+PURPOSE: Home page with hero section and feature cards
+=================================================== -->
+{% extends "base.html" %}
+{% block title %}MediPredict AI - Home{% endblock %}
+
+{% block content %}
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section">
+    <h1 class="hero-title">AI-Powered Disease<br>Prediction System</h1>
+    <p class="hero-subtitle">
+        Enter your symptoms and let our machine learning model predict potential diseases,
+        recommend precautions, and suggest the right specialist — all in seconds.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/predict" class="btn-primary-custom" id="startPrediction">
+            <i class="bi bi-clipboard2-pulse"></i> Start Prediction
+        </a>
+        <a href="/evaluation" class="btn-secondary-custom" id="learnMore">
+            <i class="bi bi-graph-up"></i> View Model Stats
+        </a>
+    </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section class="py-4">
+    <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Diseases Covered</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">20</div>
+                <div class="stat-label">Symptom Features</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">95%+</div>
+                <div class="stat-label">Model Accuracy</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-number">PDF</div>
+                <div class="stat-label">Report Download</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="py-5">
+    <div class="text-center mb-4">
+        <h2 style="font-weight: 700; font-size: 1.6rem;">Key Features</h2>
+        <p class="text-muted" style="color: var(--text-secondary) !important;">Everything you need for health insights
+        </p>
+    </div>
+    <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/predict'"
+                id="featurePredict">
+                <div class="feature-icon blue"><i class="bi bi-clipboard2-pulse"></i></div>
+                <h5>Disease Prediction</h5>
+                <p>Select your symptoms and get an instant AI-powered disease prediction with confidence scores.</p>
+            </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/predict'"
+                id="featurePrecautions">
+                <div class="feature-icon green"><i class="bi bi-shield-check"></i></div>
+                <h5>Precautions & Tips</h5>
+                <p>Receive personalized precautions and health tips based on your predicted condition.</p>
+            </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/predict'"
+                id="featureDoctor">
+                <div class="feature-icon cyan"><i class="bi bi-person-badge"></i></div>
+                <h5>Doctor Recommendation</h5>
+                <p>Get matched with the right medical specialist based on your diagnosis results.</p>
+            </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/chatbot'"
+                id="featureChatbot">
+                <div class="feature-icon amber"><i class="bi bi-chat-dots"></i></div>
+                <h5>Health Chatbot</h5>
+                <p>Chat with our AI assistant for health information, precautions, and lifestyle tips.</p>
+            </div>
+        </div>
+        <!-- Feature 5 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/predict'"
+                id="featurePDF">
+                <div class="feature-icon red"><i class="bi bi-file-earmark-pdf"></i></div>
+                <h5>PDF Health Report</h5>
+                <p>Download a comprehensive PDF report with your diagnosis, precautions, and recommendations.</p>
+            </div>
+        </div>
+        <!-- Feature 6 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="glass-card feature-card pulse-on-hover" onclick="window.location.href='/evaluation'"
+                id="featureEval">
+                <div class="feature-icon blue"><i class="bi bi-graph-up"></i></div>
+                <h5>Model Evaluation</h5>
+                <p>View detailed model performance metrics including accuracy, confusion matrix, and more.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="py-5">
+    <div class="text-center mb-4">
+        <h2 style="font-weight: 700; font-size: 1.6rem;">How It Works</h2>
+    </div>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="glass-card" style="padding: 2rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">1️⃣</div>
+                <h5 style="font-weight: 700;">Select Symptoms</h5>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Choose your symptoms from the interactive
+                    checklist on the prediction page.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card" style="padding: 2rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">2️⃣</div>
+                <h5 style="font-weight: 700;">Get Prediction</h5>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Our Decision Tree model analyzes your
+                    symptoms and predicts the most likely disease.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card" style="padding: 2rem;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.8rem;">3️⃣</div>
+                <h5 style="font-weight: 700;">Take Action</h5>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Review precautions, consult the recommended
+                    specialist, and download your report.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
